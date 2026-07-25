@@ -16,11 +16,34 @@ const Navbar = () => {
   
   // Notification State
   const [isNotifOpen, setIsNotifOpen] = useState(false);
-  const [notifications, setNotifications] = useState([
-    { id: 1, text: 'Welcome to LocoKart! Explore local shops near you.', read: false },
-    { id: 2, text: 'Your account has been verified successfully.', read: false }
-  ]);
-  const unreadNotifs = notifications.filter(n => !n.read).length;
+  const [notifications, setNotifications] = useState([]);
+  const [unreadNotifs, setUnreadNotifs] = useState(0);
+
+  const fetchNotifications = async () => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    
+    try {
+      const res = await axios.get('http://localhost:8081/api/notifications', {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.data && res.data.success) {
+        setNotifications(res.data.data);
+        // Basic unread logic: if dropdown is closed, show dot if we have notifs
+        if (!isNotifOpen && res.data.data.length > 0) {
+            setUnreadNotifs(res.data.data.length);
+        }
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    fetchNotifications();
+    const interval = setInterval(fetchNotifications, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const fetchCartCount = async () => {
     const token = localStorage.getItem('token');
@@ -99,7 +122,27 @@ const Navbar = () => {
   const handleNotifClick = () => {
     setIsNotifOpen(!isNotifOpen);
     if (!isNotifOpen) {
-       setNotifications(notifications.map(n => ({...n, read: true})));
+       setUnreadNotifs(0);
+    }
+  };
+
+  const handleNotificationAction = async (notification) => {
+    setIsNotifOpen(false);
+    
+    setNotifications(prev => prev.filter(n => n.id !== notification.id));
+    if (unreadNotifs > 0) setUnreadNotifs(prev => prev - 1);
+    
+    navigate(notification.link);
+    
+    const token = localStorage.getItem('token');
+    if (token) {
+        try {
+            await axios.post(`http://localhost:8081/api/notifications/${notification.id}/read`, {}, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+        } catch (err) {
+            console.error("Failed to mark notification as read", err);
+        }
     }
   };
 
@@ -150,10 +193,20 @@ const Navbar = () => {
                     {notifications.length === 0 ? (
                       <p style={{ fontSize: '0.9rem', color: '#64748b', textAlign: 'center', padding: '1rem 0' }}>No new notifications.</p>
                     ) : (
-                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
+                      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.8rem', maxHeight: '350px', overflowY: 'auto' }}>
                         {notifications.map(n => (
-                          <li key={n.id} style={{ fontSize: '0.9rem', color: '#334155', display: 'flex', gap: '10px', alignItems: 'flex-start', background: '#f8fafc', padding: '0.8rem', borderRadius: '8px' }}>
-                            <span style={{ color: 'var(--primary-color)', marginTop: '2px' }}>•</span> {n.text}
+                          <li 
+                            key={n.id} 
+                            onClick={() => handleNotificationAction(n)}
+                            style={{ fontSize: '0.9rem', color: '#334155', display: 'flex', gap: '10px', alignItems: 'flex-start', background: '#f8fafc', padding: '0.8rem', borderRadius: '8px', cursor: 'pointer', transition: 'background 0.2s' }}
+                            onMouseOver={(e) => e.currentTarget.style.background = '#f1f5f9'}
+                            onMouseOut={(e) => e.currentTarget.style.background = '#f8fafc'}
+                          >
+                            <span style={{ color: 'var(--primary-color)', marginTop: '2px' }}>•</span> 
+                            <div>
+                                <div style={{fontWeight: '500'}}>{n.message}</div>
+                                <div style={{fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px'}}>{new Date(n.createdAt).toLocaleString()}</div>
+                            </div>
                           </li>
                         ))}
                       </ul>

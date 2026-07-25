@@ -41,6 +41,9 @@ public class Admin {
     @Column(name = "shop_location")
     private String shopLocation;
 
+    @Column(name = "profile_image_url")
+    private String profileImageUrl;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -52,4 +55,10 @@ public class Admin {
     protected void prePersist() {
         this.createdAt = LocalDateTime.now();
     }
+
+    @Transient
+    private Long totalItems;
+
+    @Transient
+    private Long outOfStockItems;
 }

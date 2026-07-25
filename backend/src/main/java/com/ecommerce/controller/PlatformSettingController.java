@@ -18,7 +18,7 @@ public class PlatformSettingController {
 
     @GetMapping("/settings")
     public ResponseEntity<ApiResponse<PlatformSetting>> getSettings() {
-        PlatformSetting setting = platformSettingRepository.findById(1L).orElseGet(() -> {
+        PlatformSetting setting = platformSettingRepository.findAll().stream().findFirst().orElseGet(() -> {
             PlatformSetting defaultSetting = PlatformSetting.builder()
                     .supportEmail("support@locokart.com")
                     .supportPhone("+91 1800-123-4567")
@@ -33,7 +33,7 @@ public class PlatformSettingController {
     @PutMapping("/admin/settings")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<ApiResponse<PlatformSetting>> updateSettings(@RequestBody PlatformSettingDto dto) {
-        PlatformSetting setting = platformSettingRepository.findById(1L).orElseGet(() -> new PlatformSetting());
+        PlatformSetting setting = platformSettingRepository.findAll().stream().findFirst().orElseGet(() -> new PlatformSetting());
         setting.setSupportEmail(dto.getSupportEmail());
         setting.setSupportPhone(dto.getSupportPhone());
         setting.setFaqUrl(dto.getFaqUrl());

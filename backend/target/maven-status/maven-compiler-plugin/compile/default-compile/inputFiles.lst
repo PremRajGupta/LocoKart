@@ -1,7 +1,9 @@
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\exception\BadRequestException.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository\ProductRepository.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\EcommerceBackendApplication.java
+E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\entity\Notification.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\controller\UserController.java
+E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository\ReadNotificationRepository.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\dto\response\UserResponse.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\dto\request\CartItemRequest.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\entity\Category.java
@@ -12,6 +14,7 @@ E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\controller
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\dto\request\UpdateProfileRequest.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\controller\AuthController.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\dto\response\OrderResponse.java
+E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\controller\NotificationController.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\controller\ShopController.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\dto\response\ProductResponse.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository\BannerRepository.java
@@ -38,6 +41,7 @@ E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\exception\UnauthorizedException.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\service\ProductService.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository\OrderItemRepository.java
+E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\config\DataSeeder.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\controller\CategoryController.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\dto\request\UpdateCartItemRequest.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository\UserRepository.java
@@ -76,5 +80,7 @@ E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\entity\Sho
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\exception\GlobalExceptionHandler.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\entity\Order.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\dto\request\BannerDto.java
+E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\entity\ReadNotification.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository\OrderRepository.java
+E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\repository\NotificationRepository.java
 E:\PROGRAM\NIET\Project\Ecommerce\backend\src\main\java\com\ecommerce\security\UserPrincipal.java

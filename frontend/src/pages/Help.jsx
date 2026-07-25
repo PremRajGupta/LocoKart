@@ -46,10 +46,10 @@ const Help = () => {
         </div>
 
         <div style={{ padding: '1.5rem', border: '1px solid #e2e8f0', borderRadius: '12px', background: '#f8fafc', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-          <MessageSquare size={32} color="var(--primary-color)" style={{ marginBottom: '1rem' }} />
-          <h4>FAQs</h4>
-          <p style={{ fontSize: '0.9rem', color: '#64748b', margin: '0.5rem 0' }}>Check out our frequently asked questions for quick answers.</p>
-          <button className="auth-action-btn secondary" onClick={() => window.open(settings.faqUrl, '_blank')} style={{ width: 'auto', padding: '0.5rem 1.5rem', marginTop: '0.5rem' }}>View FAQs</button>
+          <MessageSquare size={32} color="#25D366" style={{ marginBottom: '1rem' }} />
+          <h4>WhatsApp Chat</h4>
+          <p style={{ fontSize: '0.9rem', color: '#64748b', margin: '0.5rem 0' }}>Chat directly with our Super Admin for quick resolutions.</p>
+          <button className="auth-action-btn secondary" onClick={() => window.open(`https://wa.me/${settings.supportPhone.replace(/[^0-9]/g, '')}`, '_blank')} style={{ width: 'auto', padding: '0.5rem 1.5rem', marginTop: '0.5rem', borderColor: '#25D366', color: '#25D366' }}>Chat on WhatsApp</button>
         </div>
 
       </div>

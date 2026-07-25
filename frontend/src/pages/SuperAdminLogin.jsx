@@ -16,8 +16,9 @@ const SuperAdminLogin = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      const emailLower = email.toLowerCase();
       // 1. Authenticate against Firebase using user-provided credentials
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, emailLower, password);
 
       // 2. Fetch backend JWT using fixed SQL Super Admin credentials
       // This bridges Firebase Auth with our Spring Boot Backend seamlessly
@@ -27,21 +28,26 @@ const SuperAdminLogin = () => {
       });
 
       if (response.data.success && response.data.data && response.data.data.token) {
-        const { token, role } = response.data.data;
+        const { token, role, fullName } = response.data.data;
         
+        if (role !== 'ADMIN') {
+          toast.error('Access Denied. Invalid role.');
+          return;
+        }
+
         localStorage.setItem('token', token);
         localStorage.setItem('role', role);
-        localStorage.setItem('fullName', 'LocoKart Admin');
-        localStorage.setItem('email', 'admin@locokart.com'); // Admin Dashboard requires admin@locokart.com check
+        localStorage.setItem('fullName', fullName || 'LocoKart Admin');
+        localStorage.setItem('email', 'admin@locokart.com'); // Admin Dashboard checks this for Super Admin rights
         
         toast.success(`Welcome to Super Admin Portal!`);
         navigate('/dashboard');
       } else {
-        toast.error('Backend synchronization failed.');
+        toast.error('Super Admin Login failed.');
       }
     } catch (error) {
-      console.error(error);
-      toast.error('Firebase Auth Failed. Please check your credentials.');
+      console.error("Firebase Login Error: ", error);
+      toast.error(`Firebase Auth Failed: ${error.message}`);
     }
   };
 

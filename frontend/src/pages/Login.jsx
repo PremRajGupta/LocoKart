@@ -71,7 +71,14 @@ const Login = () => {
           </div>
           <button type="submit" className="auth-submit-btn">Login</button>
           
-          <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+          <div style={{ textAlign: 'center', marginTop: '1.5rem', marginBottom: '0.5rem' }}>
+            <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Don't have an account? </span>
+            <Link to="/register" style={{ color: 'var(--primary-color)', textDecoration: 'none', fontWeight: '600', fontSize: '0.9rem' }}>
+              Sign up
+            </Link>
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '1rem' }}>
             <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
               &larr; Back to Home
             </Link>

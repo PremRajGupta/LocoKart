@@ -51,6 +51,12 @@ public class UserService {
             if (request.getPhoneNumber() != null) {
                 admin.setPhoneNumber(request.getPhoneNumber());
             }
+            if (request.getShopLocation() != null) {
+                admin.setShopLocation(request.getShopLocation());
+            }
+            if (request.getProfileImageUrl() != null) {
+                admin.setProfileImageUrl(request.getProfileImageUrl());
+            }
             Admin updatedAdmin = adminRepository.save(admin);
             log.info("Profile updated for vendor: {}", updatedAdmin.getEmail());
             return mapAdminToUserResponse(updatedAdmin);
@@ -126,6 +132,8 @@ public class UserService {
                 .email(admin.getEmail())
                 .phoneNumber(admin.getPhoneNumber())
                 .shopName(admin.getShopName())
+                .shopLocation(admin.getShopLocation())
+                .profileImageUrl(admin.getProfileImageUrl())
                 .role(Role.ADMIN)
                 .isActive(true)
                 .createdAt(admin.getCreatedAt())

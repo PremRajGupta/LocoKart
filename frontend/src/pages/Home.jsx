@@ -90,14 +90,7 @@ const Home = () => {
         const isLocal = !!localStorage.getItem('userPincode');
         
         // Mock General Products Data
-        setProducts([
-          { id: 1, name: 'Fresh Apples (1kg)', price: 3.50, imageUrl: 'https://images.unsplash.com/photo-1560806887-1e4cd0b6fac6?w=500&q=80', description: 'Freshly picked red apples.', vendorName: 'City Fresh Mart', shopId: 101, deliveryTime: isLocal ? '15 mins' : '1-2 days' },
-          { id: 2, name: 'Wireless Mouse', price: 25.00, imageUrl: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500&q=80', description: 'Ergonomic wireless mouse.', vendorName: 'Tech Hub', shopId: 102, deliveryTime: isLocal ? '30 mins' : '2-3 days' },
-          { id: 3, name: 'A4 Notebook Set', price: 12.00, imageUrl: 'https://images.unsplash.com/photo-1531346878377-a541e4a0ecce?w=500&q=80', description: 'Pack of 3 ruled notebooks.', vendorName: 'Paper Crafters', shopId: 103, deliveryTime: isLocal ? '20 mins' : '1-2 days' },
-          { id: 4, name: 'Running Shoes', price: 89.99, imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80', description: 'Comfortable sports shoes.', vendorName: 'Fit Gear', shopId: 104, deliveryTime: isLocal ? '45 mins' : '2-3 days' },
-          { id: 5, name: 'Organic Honey', price: 8.50, imageUrl: 'https://images.unsplash.com/photo-1587049352847-4d4b1ed74dd0?w=500&q=80', description: 'Pure organic forest honey.', vendorName: 'City Fresh Mart', shopId: 101, deliveryTime: isLocal ? '10 mins' : '1-2 days' },
-          { id: 6, name: 'USB-C Cable', price: 9.99, imageUrl: 'https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&q=80', description: 'Fast charging USB-C braided cable.', vendorName: 'Tech Hub', shopId: 102, deliveryTime: isLocal ? '20 mins' : '1-2 days' }
-        ]);
+        
       } finally {
         setLoading(false);
       }
@@ -188,16 +181,16 @@ const Home = () => {
                   <span className="banner-subtitle">{mainBanner.subtitle || 'Top Tech'}</span>
                   <h2>{mainBanner.title || <><span style={{whiteSpace: 'pre-line'}}>MacBook Pro M3</span><br />Supercharged.</>}</h2>
                   <p>{mainBanner.description || 'Up to 20% Off on latest models'}</p>
-                  <button className="shop-now-btn">{mainBanner.buttonText || 'Shop Now'}</button>
+                  <button className="shop-now-btn" onClick={() => navigate(mainBanner.link || '/?q=macbook')}>{mainBanner.buttonText || 'Shop Now'}</button>
                 </div>
-                <img src={mainBanner.imageUrl || "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80"} alt="Main Banner" className="banner-img-bg" />
+                <img src={mainBanner.imageUrl || "https://plus.unsplash.com/premium_photo-1752230474021-5749c334925a?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"} alt="Main Banner" className="banner-img-bg" />
               </div>
               <div className="side-banners">
                 <div className="small-banner banner-blue">
                   <div className="banner-content">
                     <span className="banner-subtitle">{topBanner.subtitle || 'Audio'}</span>
                     <h3>{topBanner.title || <><span style={{whiteSpace: 'pre-line'}}>Premium</span><br />Headphones</>}</h3>
-                    <button className="shop-now-btn small">{topBanner.buttonText || 'Explore'}</button>
+                    <button className="shop-now-btn small" onClick={() => navigate(topBanner.link || '/?q=headphones')}>{topBanner.buttonText || 'Explore'}</button>
                   </div>
                   <img src={topBanner.imageUrl || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80"} alt="Top Side Banner" className="banner-img-right" />
                 </div>
@@ -205,7 +198,7 @@ const Home = () => {
                   <div className="banner-content">
                     <span className="banner-subtitle">{bottomBanner.subtitle || 'Smart Wearables'}</span>
                     <h3>{bottomBanner.title || <><span style={{whiteSpace: 'pre-line'}}>iWatch Series</span><br />Latest Edition</>}</h3>
-                    <button className="shop-now-btn small">{bottomBanner.buttonText || 'Grab Deal'}</button>
+                    <button className="shop-now-btn small" onClick={() => navigate(bottomBanner.link || '/?q=watch')}>{bottomBanner.buttonText || 'Grab Deal'}</button>
                   </div>
                   <img src={bottomBanner.imageUrl || "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80"} alt="Bottom Side Banner" className="banner-img-right" />
                 </div>

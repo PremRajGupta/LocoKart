@@ -16,11 +16,14 @@ com\ecommerce\dto\response\CartItemResponse$CartItemResponseBuilder.class
 com\ecommerce\dto\response\CategoryResponse$CategoryResponseBuilder.class
 com\ecommerce\config\SecurityConfig.class
 com\ecommerce\dto\request\BannerDto.class
+com\ecommerce\entity\ReadNotification$ReadNotificationBuilder.class
 com\ecommerce\security\CustomUserDetailsService.class
 com\ecommerce\dto\request\CategoryRequest.class
 com\ecommerce\dto\request\RegisterRequest$RegisterRequestBuilder.class
+com\ecommerce\entity\ReadNotification.class
 com\ecommerce\dto\request\LoginRequest$LoginRequestBuilder.class
 com\ecommerce\entity\Cart$CartBuilder.class
+com\ecommerce\entity\Notification.class
 com\ecommerce\controller\CategoryController.class
 com\ecommerce\dto\request\UpdateProfileRequest.class
 com\ecommerce\entity\Order.class
@@ -34,6 +37,7 @@ com\ecommerce\dto\response\ApiResponse.class
 com\ecommerce\service\CategoryService.class
 com\ecommerce\dto\response\PageResponse$PageResponseBuilder.class
 com\ecommerce\dto\response\OrderResponse.class
+com\ecommerce\repository\NotificationRepository.class
 com\ecommerce\dto\request\ForgotPasswordRequest.class
 com\ecommerce\service\UserService.class
 com\ecommerce\dto\request\LoginRequest.class
@@ -60,6 +64,7 @@ com\ecommerce\entity\Shop$ShopBuilder.class
 com\ecommerce\dto\request\OrderStatusRequest.class
 com\ecommerce\entity\CartItem.class
 com\ecommerce\dto\response\AuthResponse.class
+com\ecommerce\entity\Notification$NotificationBuilder.class
 com\ecommerce\service\AuthService.class
 com\ecommerce\service\CartService.class
 com\ecommerce\entity\OrderItem.class
@@ -102,9 +107,12 @@ com\ecommerce\controller\AdminController.class
 com\ecommerce\repository\PlatformSettingRepository.class
 com\ecommerce\dto\response\OrderResponse$OrderResponseBuilder.class
 com\ecommerce\util\OrderNumberGenerator.class
+com\ecommerce\repository\ReadNotificationRepository.class
+com\ecommerce\controller\NotificationController.class
 com\ecommerce\dto\request\ResetPasswordRequest.class
 com\ecommerce\dto\response\ApiResponse$ApiResponseBuilder.class
 com\ecommerce\entity\User.class
+com\ecommerce\config\DataSeeder.class
 com\ecommerce\repository\ShopRepository.class
 com\ecommerce\entity\Banner.class
 com\ecommerce\entity\PlatformSetting$PlatformSettingBuilder.class

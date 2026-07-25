@@ -159,7 +159,7 @@ public class AuthService {
                 .email(principal.getEmail())
                 .role(principal.getRole())
                 .shopName(shop != null ? shop.getName() : (admin != null ? admin.getShopName() : null))
-                .shopImageUrl(shop != null ? shop.getImageUrl() : null)
+                .shopImageUrl(shop != null && shop.getImageUrl() != null ? shop.getImageUrl() : (admin != null ? admin.getProfileImageUrl() : null))
                 .build();
     }
 

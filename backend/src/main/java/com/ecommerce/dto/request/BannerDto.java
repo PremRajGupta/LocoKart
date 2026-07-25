@@ -10,4 +10,5 @@ public class BannerDto {
     private String description;
     private String buttonText;
     private String imageUrl;
+    private String link;
 }

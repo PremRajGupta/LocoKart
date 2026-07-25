@@ -42,6 +42,7 @@ public class BannerController {
         banner.setDescription(dto.getDescription());
         banner.setButtonText(dto.getButtonText());
         banner.setImageUrl(dto.getImageUrl());
+        banner.setLink(dto.getLink());
 
         return ResponseEntity.ok(ApiResponse.success(bannerRepository.save(banner)));
     }

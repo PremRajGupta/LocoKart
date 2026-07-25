@@ -42,4 +42,9 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             "WHERE p.isActive = true AND s.id = :shopId " +
             "AND EXISTS (SELECT a FROM Admin a WHERE a.email = s.ownerEmail AND a.active = true)")
     Page<Product> findByShopIdAndIsActiveTrue(@Param("shopId") Long shopId, Pageable pageable);
+
+    Long countByShopId(Long shopId);
+    
+    @Query("SELECT COUNT(p) FROM Product p WHERE p.shop.id = :shopId AND p.stockQuantity <= 0")
+    Long countOutOfStockByShopId(@Param("shopId") Long shopId);
 }

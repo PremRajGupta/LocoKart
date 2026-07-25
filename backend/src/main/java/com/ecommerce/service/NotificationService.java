@@ -14,6 +14,41 @@ import org.springframework.stereotype.Service;
 public class NotificationService {
 
     private final JavaMailSender mailSender;
+    private final com.ecommerce.repository.NotificationRepository notificationRepository;
+    private final com.ecommerce.repository.ReadNotificationRepository readNotificationRepository;
+
+    public java.util.List<com.ecommerce.entity.Notification> getLatestNotifications(String userEmail) {
+        java.util.List<com.ecommerce.entity.Notification> allNotifications = notificationRepository.findTop20ByOrderByCreatedAtDesc();
+        if (userEmail == null || userEmail.isEmpty()) {
+            return allNotifications;
+        }
+        
+        java.util.List<Long> readIds = readNotificationRepository.findReadNotificationIdsByUserEmail(userEmail);
+        return allNotifications.stream()
+                .filter(n -> !readIds.contains(n.getId()))
+                .collect(java.util.stream.Collectors.toList());
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void markAsRead(Long notificationId, String userEmail) {
+        if (!readNotificationRepository.existsByUserEmailAndNotificationId(userEmail, notificationId)) {
+            com.ecommerce.entity.ReadNotification readNotif = com.ecommerce.entity.ReadNotification.builder()
+                    .userEmail(userEmail)
+                    .notificationId(notificationId)
+                    .build();
+            readNotificationRepository.save(readNotif);
+        }
+    }
+
+    @org.springframework.transaction.annotation.Transactional
+    public void createGlobalNotification(String message, String link) {
+        com.ecommerce.entity.Notification notification = com.ecommerce.entity.Notification.builder()
+                .message(message)
+                .link(link)
+                .build();
+        notificationRepository.save(notification);
+        log.info("Created global notification: {}", message);
+    }
 
     public void sendOrderNotificationToShopkeeper(Shop shop, Product product, String customerEmail, String deliveryAddress) {
         if (shop == null) {

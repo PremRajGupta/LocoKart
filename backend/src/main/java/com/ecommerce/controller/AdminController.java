@@ -24,6 +24,8 @@ public class AdminController {
     private final OrderService orderService;
     private final com.ecommerce.service.UserService userService;
     private final com.ecommerce.repository.AdminRepository adminRepository;
+    private final com.ecommerce.repository.ShopRepository shopRepository;
+    private final com.ecommerce.repository.ProductRepository productRepository;
 
     @GetMapping("/orders")
     @Operation(summary = "View all orders (Admin only)")
@@ -54,7 +56,16 @@ public class AdminController {
     @GetMapping("/vendors")
     @Operation(summary = "View all vendors (Admin only)")
     public ResponseEntity<ApiResponse<java.util.List<com.ecommerce.entity.Admin>>> getAllVendors() {
-        return ResponseEntity.ok(ApiResponse.success(adminRepository.findAll()));
+        java.util.List<com.ecommerce.entity.Admin> vendors = adminRepository.findAll();
+        vendors.forEach(vendor -> {
+            shopRepository.findByOwnerEmail(vendor.getEmail()).ifPresent(shop -> {
+                vendor.setTotalItems(productRepository.countByShopId(shop.getId()));
+                vendor.setOutOfStockItems(productRepository.countOutOfStockByShopId(shop.getId()));
+            });
+            if (vendor.getTotalItems() == null) vendor.setTotalItems(0L);
+            if (vendor.getOutOfStockItems() == null) vendor.setOutOfStockItems(0L);
+        });
+        return ResponseEntity.ok(ApiResponse.success(vendors));
     }
 
     @PutMapping("/users/{id}/status")
@@ -81,8 +92,40 @@ public class AdminController {
 
     @DeleteMapping("/vendors/{id}")
     @Operation(summary = "Delete vendor (Admin only)")
+    @org.springframework.transaction.annotation.Transactional
     public ResponseEntity<ApiResponse<Void>> deleteVendor(@PathVariable Long id) {
-        adminRepository.deleteById(id);
-        return ResponseEntity.ok(ApiResponse.success("Vendor deleted successfully", null));
+        com.ecommerce.entity.Admin admin = adminRepository.findById(id).orElse(null);
+        if (admin != null) {
+            // Delete associated shop
+            com.ecommerce.repository.ShopRepository shopRepository = 
+                org.springframework.web.context.support.WebApplicationContextUtils
+                .getRequiredWebApplicationContext(
+                    ((org.springframework.web.context.request.ServletRequestAttributes) 
+                    org.springframework.web.context.request.RequestContextHolder.getRequestAttributes())
+                    .getRequest().getServletContext()
+                ).getBean(com.ecommerce.repository.ShopRepository.class);
+                
+            com.ecommerce.repository.ProductRepository productRepository = 
+                org.springframework.web.context.support.WebApplicationContextUtils
+                .getRequiredWebApplicationContext(
+                    ((org.springframework.web.context.request.ServletRequestAttributes) 
+                    org.springframework.web.context.request.RequestContextHolder.getRequestAttributes())
+                    .getRequest().getServletContext()
+                ).getBean(com.ecommerce.repository.ProductRepository.class);
+                
+            shopRepository.findByOwnerEmail(admin.getEmail()).ifPresent(shop -> {
+                // Delete products of this shop first
+                org.springframework.data.domain.Page<com.ecommerce.entity.Product> products = 
+                    productRepository.findByShopId(shop.getId(), org.springframework.data.domain.PageRequest.of(0, 1000));
+                productRepository.deleteAll(products.getContent());
+                
+                // Delete shop
+                shopRepository.delete(shop);
+            });
+            
+            // Now delete vendor
+            adminRepository.delete(admin);
+        }
+        return ResponseEntity.ok(ApiResponse.success("Vendor and associated data deleted successfully", null));
     }
 }

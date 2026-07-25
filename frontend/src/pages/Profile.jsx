@@ -13,8 +13,13 @@ const Profile = () => {
   const [formData, setFormData] = useState({
     fullName: localStorage.getItem('fullName') || 'User',
     email: initialEmail,
-    phoneNumber: ''
+    phoneNumber: '',
+    shopLocation: '',
+    profileImageUrl: ''
   });
+  const role = localStorage.getItem('role');
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => {
     const fetchProfile = async () => {
@@ -26,7 +31,9 @@ const Profile = () => {
           setFormData({
             fullName: response.data.data.fullName || '',
             email: response.data.data.email || initialEmail,
-            phoneNumber: response.data.data.phoneNumber || ''
+            phoneNumber: response.data.data.phoneNumber || '',
+            shopLocation: response.data.data.shopLocation || '',
+            profileImageUrl: response.data.data.profileImageUrl || ''
           });
           // Update local storage in case it was out of sync
           if (response.data.data.fullName) {
@@ -60,16 +67,47 @@ const Profile = () => {
     
     setSaving(true);
     try {
-      const response = await axios.put('http://localhost:8081/api/users/profile', {
+      let finalImageUrl = formData.profileImageUrl;
+      
+      // Upload image first if a new one is selected
+      if (selectedImage) {
+          setUploadingImage(true);
+          const imageFormData = new FormData();
+          imageFormData.append('file', selectedImage);
+          const uploadRes = await axios.post('http://localhost:8081/api/products/upload-image', imageFormData, {
+              headers: { 
+                  Authorization: `Bearer ${token}`,
+                  'Content-Type': 'multipart/form-data'
+              }
+          });
+          if (uploadRes.data.success) {
+              finalImageUrl = uploadRes.data.data;
+          }
+          setUploadingImage(false);
+      }
+
+      const requestBody = {
         fullName: formData.fullName,
         phoneNumber: formData.phoneNumber
-      }, {
+      };
+
+      if (role === 'ADMIN') {
+          requestBody.shopLocation = formData.shopLocation;
+          requestBody.profileImageUrl = finalImageUrl;
+      }
+
+      const response = await axios.put('http://localhost:8081/api/users/profile', requestBody, {
         headers: { Authorization: `Bearer ${token}` }
       });
       
-      if (response.data.success) {
+        if (response.data.success) {
         toast.success('Profile updated successfully!');
         localStorage.setItem('fullName', formData.fullName);
+        if (role === 'ADMIN' && finalImageUrl) {
+            localStorage.setItem('shopImageUrl', finalImageUrl);
+        }
+        setFormData(prev => ({ ...prev, profileImageUrl: finalImageUrl }));
+        setSelectedImage(null);
         setIsEditing(false);
         // Dispatch custom event to notify Navbar of name change if needed
         window.dispatchEvent(new Event('storage'));
@@ -91,6 +129,31 @@ const Profile = () => {
       <p style={{ color: '#64748b', marginBottom: '1.5rem' }}>View and manage your personal details.</p>
       
       <div style={{ display: 'grid', gap: '1.2rem', maxWidth: '450px' }}>
+        
+        {role === 'ADMIN' && (
+           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '10px' }}>
+              <label style={{ fontSize: '0.9rem', fontWeight: '500', color: '#334155' }}>Profile/Shop Photo</label>
+              
+              <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+                  <img 
+                      src={selectedImage ? URL.createObjectURL(selectedImage) : (formData.profileImageUrl || 'https://via.placeholder.com/100')} 
+                      alt="Profile" 
+                      style={{ width: '80px', height: '80px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #e2e8f0' }} 
+                  />
+                  {isEditing && (
+                      <input 
+                          type="file" 
+                          accept="image/*" 
+                          onChange={(e) => {
+                              if(e.target.files && e.target.files[0]) {
+                                  setSelectedImage(e.target.files[0]);
+                              }
+                          }}
+                      />
+                  )}
+              </div>
+           </div>
+        )}
         <div>
           <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '500', color: '#334155', marginBottom: '0.4rem' }}>Full Name</label>
           <input 
@@ -127,12 +190,26 @@ const Profile = () => {
             style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: isEditing ? '1px solid var(--primary-color)' : '1px solid #e2e8f0', background: isEditing ? '#ffffff' : '#f8fafc', outline: 'none' }} 
           />
         </div>
+
+        {role === 'ADMIN' && (
+          <div>
+            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '500', color: '#334155', marginBottom: '0.4rem' }}>Shop Location (Maps Link)</label>
+            <input 
+              type="text" 
+              value={formData.shopLocation || ''} 
+              onChange={(e) => setFormData({...formData, shopLocation: e.target.value})}
+              readOnly={!isEditing} 
+              placeholder={isEditing ? "Paste Google Maps Link" : "Not provided"}
+              style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: isEditing ? '1px solid var(--primary-color)' : '1px solid #e2e8f0', background: isEditing ? '#ffffff' : '#f8fafc', outline: 'none' }} 
+            />
+          </div>
+        )}
         
         <div style={{ marginTop: '1rem', display: 'flex', gap: '10px' }}>
           {isEditing ? (
             <>
-              <button onClick={handleSave} className="auth-action-btn primary" disabled={saving} style={{ flex: 1 }}>
-                {saving ? 'Saving...' : 'Save Changes'}
+              <button onClick={handleSave} className="auth-action-btn primary" disabled={saving || uploadingImage} style={{ flex: 1 }}>
+                {saving || uploadingImage ? 'Saving...' : 'Save Changes'}
               </button>
               <button onClick={() => setIsEditing(false)} className="auth-action-btn secondary" disabled={saving} style={{ flex: 1, backgroundColor: '#f1f5f9', color: '#334155', borderColor: '#cbd5e1' }}>
                 Cancel

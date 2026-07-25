@@ -33,4 +33,7 @@ public class Banner {
 
     @Column(name = "image_url", length = 1000)
     private String imageUrl;
+
+    @Column(length = 500)
+    private String link;
 }

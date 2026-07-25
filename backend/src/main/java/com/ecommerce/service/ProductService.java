@@ -30,6 +30,7 @@ public class ProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final com.ecommerce.repository.ShopRepository shopRepository;
+    private final NotificationService notificationService;
 
     public PageResponse<ProductResponse> getAllProducts(int page, int size, String sortBy, String sortDir) {
         Sort sort = sortDir.equalsIgnoreCase("desc") 
@@ -90,8 +91,11 @@ public class ProductService {
     public ProductResponse createProduct(ProductRequest request) {
         Category category = categoryRepository.findById(request.getCategoryId())
                 .orElseGet(() -> {
-                    Category newCat = Category.builder().name("General " + request.getCategoryId()).description("Auto-created category").build();
-                    return categoryRepository.save(newCat);
+                    String catName = "General " + request.getCategoryId();
+                    return categoryRepository.findByName(catName).orElseGet(() -> {
+                        Category newCat = Category.builder().name(catName).description("Auto-created category").build();
+                        return categoryRepository.save(newCat);
+                    });
                 });
 
         String currentEmail = null;
@@ -118,6 +122,11 @@ public class ProductService {
 
         Product saved = productRepository.save(product);
         log.info("Product created: {}", saved.getName());
+        
+        // Trigger global notification
+        String notificationMessage = "New product '" + saved.getName() + "' added by " + shop.getName() + "!";
+        notificationService.createGlobalNotification(notificationMessage, "/product/" + saved.getId());
+        
         return mapToResponse(saved);
     }
 

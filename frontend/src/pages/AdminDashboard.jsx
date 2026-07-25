@@ -29,9 +29,9 @@ const AdminDashboard = () => {
   const [savingSettings, setSavingSettings] = useState(false);
   
   const [banners, setBanners] = useState([
-    { position: 'MAIN', subtitle: '', title: '', description: '', buttonText: '', imageUrl: '' },
-    { position: 'SIDE_TOP', subtitle: '', title: '', description: '', buttonText: '', imageUrl: '' },
-    { position: 'SIDE_BOTTOM', subtitle: '', title: '', description: '', buttonText: '', imageUrl: '' }
+    { position: 'MAIN', subtitle: 'TOP TECH', title: 'MacBook Pro M3\nSupercharged.', description: 'Up to 20% Off on latest models', buttonText: 'Shop Now', imageUrl: 'https://plus.unsplash.com/premium_photo-1752230474021-5749c334925a?q=80&w=1170&auto=format&fit=crop', link: '/?q=macbook' },
+    { position: 'SIDE_TOP', subtitle: 'AUDIO', title: 'Premium\nHeadphones', description: '', buttonText: 'Explore', imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80', link: '/?q=headphones' },
+    { position: 'SIDE_BOTTOM', subtitle: 'SMART WEARABLES', title: 'iWatch Series\nLatest Edition', description: '', buttonText: 'Grab Deal', imageUrl: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&q=80', link: '/?q=watch' }
   ]);
   const [savingBanners, setSavingBanners] = useState(false);
 
@@ -64,7 +64,10 @@ const AdminDashboard = () => {
       if (response.data.success && response.data.data.length > 0) {
         setBanners(prev => prev.map(b => {
           const found = response.data.data.find(dbBanner => dbBanner.position === b.position);
-          return found || b;
+          if (found) {
+              return { ...b, ...found, link: found.link || b.link };
+          }
+          return b;
         }));
       }
     } catch (error) {
@@ -885,6 +888,8 @@ const AdminDashboard = () => {
                 <th>Shop Name</th>
                 <th>Email</th>
                 <th>Phone</th>
+                <th>Total Items</th>
+                <th>Out of Stock</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -899,6 +904,8 @@ const AdminDashboard = () => {
                     <td style={{color: '#64748b', fontWeight: '500'}}>{v.shopName || 'N/A'}</td>
                     <td>{v.email}</td>
                     <td>{v.phoneNumber || 'N/A'}</td>
+                    <td style={{fontWeight: 'bold', color: '#334155'}}>{v.totalItems || 0}</td>
+                    <td style={{fontWeight: 'bold', color: v.outOfStockItems > 0 ? '#ef4444' : '#10b981'}}>{v.outOfStockItems || 0}</td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                         <label className="switch" title="Toggle Active Status">
@@ -1088,6 +1095,19 @@ const AdminDashboard = () => {
                       onChange={(e) => {
                         const newBanners = [...banners];
                         newBanners[index].buttonText = e.target.value;
+                        setBanners(newBanners);
+                      }} 
+                      className="form-input" 
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', marginBottom: '4px', fontSize: '0.85rem', fontWeight: '500' }}>Redirect Link (URL or /path)</label>
+                    <input 
+                      type="text" 
+                      value={banner.link || ''} 
+                      onChange={(e) => {
+                        const newBanners = [...banners];
+                        newBanners[index].link = e.target.value;
                         setBanners(newBanners);
                       }} 
                       className="form-input" 

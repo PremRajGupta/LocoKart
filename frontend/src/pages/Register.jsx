@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { UserCircle, Store, Eye, EyeOff } from 'lucide-react';
 import toast from 'react-hot-toast';
 import './Auth.css';
@@ -139,20 +139,25 @@ const Register = () => {
               <label>{isVendor ? 'Shop Pincode (Where you deliver)' : 'Delivery Pincode'}</label>
               <input type="text" name="pincode" onChange={handleChange} required maxLength="6" />
             </div>
-            <div className="form-group">
-              <label>{isVendor ? 'Full Shop Address' : 'Delivery Address'}</label>
-              <textarea 
-                 name="address" 
-                 onChange={handleChange} 
-                 required 
-                 rows="3"
-                 style={{width: '100%', borderRadius: '8px', padding: '0.8rem', border: '1px solid var(--border-color)', background: 'transparent', color: 'var(--text-primary)'}}
-              ></textarea>
-            </div>
-            <div className="form-group">
-              <label>{isVendor ? 'Shop Google Maps Link (Optional)' : 'Map Location / Link for Delivery (Optional)'}</label>
-              <input type="text" name="shopLocation" onChange={handleChange} />
-            </div>
+            
+            {isVendor && (
+              <>
+                <div className="form-group">
+                  <label>Full Shop Address</label>
+                  <textarea 
+                     name="address" 
+                     onChange={handleChange} 
+                     required 
+                     rows="3"
+                     style={{width: '100%', borderRadius: '8px', padding: '0.8rem', border: '1px solid var(--border-color)', background: 'transparent', color: 'var(--text-primary)'}}
+                  ></textarea>
+                </div>
+                <div className="form-group">
+                  <label>Shop Google Maps Link (Optional)</label>
+                  <input type="text" name="shopLocation" onChange={handleChange} />
+                </div>
+              </>
+            )}
           </div>
 
           <button type="submit" className="auth-submit-btn">
