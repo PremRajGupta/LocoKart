@@ -404,11 +404,11 @@ const AdminDashboard = () => {
 
   return (
     <div className="dashboard-container">
-      <div className="dashboard-header glass-panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
+      <div className="dashboard-header glass-panel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
           <div 
             className="shop-avatar-container" 
-            style={{ position: 'relative', width: '80px', height: '80px', borderRadius: '50%', overflow: 'hidden', backgroundColor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '3px solid white', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}
+            style={{ position: 'relative', width: '80px', height: '80px', borderRadius: '50%', overflow: 'hidden', backgroundColor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '3px solid white', boxShadow: '0 4px 6px rgba(0,0,0,0.1)', flexShrink: 0 }}
           >
             {isSuperAdmin ? (
                 <Shield size={40} color="#ef4444" />
@@ -455,8 +455,8 @@ const AdminDashboard = () => {
         )}
       </div>
 
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem', padding: '0 10px' }}>
-        <div className="tab-buttons glass-panel" style={{ display: 'flex', background: 'rgba(255, 255, 255, 0.6)', borderRadius: '12px', padding: '6px', border: '1px solid var(--glass-border)' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem', padding: '0 10px', alignItems: 'center', justifyContent: 'space-between' }}>
+        <div className="tab-buttons glass-panel" style={{ display: 'flex', flexWrap: 'wrap', background: 'rgba(255, 255, 255, 0.6)', borderRadius: '12px', padding: '6px', border: '1px solid var(--glass-border)' }}>
           {!isSuperAdmin && (
             <>
               <button 
@@ -515,7 +515,7 @@ const AdminDashboard = () => {
         </div>
         
         {activeTab === 'products' && (
-          <button className="action-btn" style={{ margin: 0, padding: '0 1.5rem', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(37, 99, 235, 0.2)' }} onClick={() => {
+          <button className="action-btn" style={{ margin: 0, padding: '0 1.5rem', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 10px rgba(37, 99, 235, 0.2)', whiteSpace: 'nowrap' }} onClick={() => {
             setShowAddForm(!showAddForm);
             if (showAddForm) {
               setEditingProductId(null);
