@@ -77,6 +77,19 @@ const AdminLogin = () => {
             <Link to="/forgot-password" style={{ fontSize: '0.85rem', color: 'var(--primary-color)', textDecoration: 'none' }}>Forgot Password?</Link>
           </div>
           <button type="submit" className="auth-submit-btn">Login to Shop</button>
+
+          <div style={{ textAlign: 'center', marginTop: '1.5rem', marginBottom: '0.5rem' }}>
+            <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>Don't have an account? </span>
+            <Link to="/register?type=vendor" style={{ color: 'var(--primary-color)', textDecoration: 'none', fontWeight: '600', fontSize: '0.9rem' }}>
+              Sign up
+            </Link>
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+            <Link to="/" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+              &larr; Back to Home
+            </Link>
+          </div>
         </form>
       </div>
     </div>
