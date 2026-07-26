@@ -16,7 +16,7 @@ const ShopProducts = () => {
   useEffect(() => {
     const fetchShopProducts = async () => {
       try {
-        const response = await axios.get(`http://localhost:8081/api/products/shop/${shopId}?page=0&size=50`);
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/shop/${shopId}?page=0&size=50`);
         if (response.data && response.data.success && response.data.data && response.data.data.content) {
           setProducts(response.data.data.content);
           if (response.data.data.content.length > 0) {
@@ -33,7 +33,7 @@ const ShopProducts = () => {
         if (isNaN(shopId)) {
            try {
              // Fetch all products to filter locally
-             const fallbackRes = await axios.get(`http://localhost:8081/api/products?page=0&size=500`);
+             const fallbackRes = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products?page=0&size=500`);
              if (fallbackRes.data && fallbackRes.data.success && fallbackRes.data.data && fallbackRes.data.data.content) {
                 // Filter to match the exact vendor name
                 const filtered = fallbackRes.data.data.content.filter(p => p.vendorName === shopId);
@@ -64,7 +64,7 @@ const ShopProducts = () => {
       return;
     }
     try {
-      await axios.post('http://localhost:8081/api/cart/add', { productId, quantity: 1 }, {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/cart/add`, { productId, quantity: 1 }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success("Item added to cart successfully!");

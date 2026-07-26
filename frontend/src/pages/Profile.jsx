@@ -24,7 +24,7 @@ const Profile = () => {
   useEffect(() => {
     const fetchProfile = async () => {
       try {
-        const response = await axios.get('http://localhost:8081/api/users/profile', {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/users/profile`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (response.data.success && response.data.data) {
@@ -74,7 +74,7 @@ const Profile = () => {
           setUploadingImage(true);
           const imageFormData = new FormData();
           imageFormData.append('file', selectedImage);
-          const uploadRes = await axios.post('http://localhost:8081/api/products/upload-image', imageFormData, {
+          const uploadRes = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/upload-image`, imageFormData, {
               headers: { 
                   Authorization: `Bearer ${token}`,
                   'Content-Type': 'multipart/form-data'
@@ -96,7 +96,7 @@ const Profile = () => {
           requestBody.profileImageUrl = finalImageUrl;
       }
 
-      const response = await axios.put('http://localhost:8081/api/users/profile', requestBody, {
+      const response = await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/users/profile`, requestBody, {
         headers: { Authorization: `Bearer ${token}` }
       });
       

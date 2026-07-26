@@ -27,7 +27,7 @@ const Cart = () => {
       return;
     }
     try {
-      const response = await axios.get('http://localhost:8081/api/cart', {
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/cart`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (response.data.success) {
@@ -36,7 +36,7 @@ const Cart = () => {
       
       // Try to pre-fill user details if available
       try {
-          const userRes = await axios.get('http://localhost:8081/api/auth/me', {
+          const userRes = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/auth/me`, {
               headers: { Authorization: `Bearer ${token}` }
           });
           if(userRes.data && userRes.data.success) {
@@ -67,7 +67,7 @@ const Cart = () => {
     if (newQuantity < 1) return;
 
     try {
-      await axios.put(`http://localhost:8081/api/cart/update/${productId}`, { quantity: newQuantity }, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/cart/update/${productId}`, { quantity: newQuantity }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchCart();
@@ -79,7 +79,7 @@ const Cart = () => {
 
   const handleRemoveItem = async (productId) => {
     try {
-      await axios.delete(`http://localhost:8081/api/cart/remove/${productId}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/cart/remove/${productId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchCart();
@@ -114,7 +114,7 @@ const Cart = () => {
                 : deliveryDetails.deliveryAddress
         };
         
-        await axios.post('http://localhost:8081/api/orders/checkout', payload, {
+        await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/orders/checkout`, payload, {
             headers: { Authorization: `Bearer ${token}` }
         });
         toast.success("Order placed successfully! Redirecting...");

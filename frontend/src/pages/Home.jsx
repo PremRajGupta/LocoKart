@@ -43,7 +43,7 @@ const Home = () => {
   useEffect(() => {
     const fetchBanners = async () => {
       try {
-        const response = await axios.get('http://localhost:8081/api/banners');
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/banners`);
         if (response.data.success) {
           setBanners(response.data.data);
         }
@@ -70,11 +70,11 @@ const Home = () => {
         const timestamp = new Date().getTime();
         let url;
         if (keyword || pincode) {
-            url = `http://localhost:8081/api/products/search?page=0&size=500&t=${timestamp}`;
+            url = `${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/search?page=0&size=500&t=${timestamp}`;
             if (keyword) url += `&keyword=${encodeURIComponent(keyword)}`;
             if (pincode) url += `&pincode=${encodeURIComponent(pincode)}`;
         } else {
-            url = `http://localhost:8081/api/products?page=0&size=500&t=${timestamp}`;
+            url = `${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products?page=0&size=500&t=${timestamp}`;
         }
             
         const response = await axios.get(url);
@@ -128,7 +128,7 @@ const Home = () => {
       return;
     }
     try {
-      await axios.post('http://localhost:8081/api/cart/add', { productId, quantity: 1 }, {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/cart/add`, { productId, quantity: 1 }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success("Item added to cart successfully!");

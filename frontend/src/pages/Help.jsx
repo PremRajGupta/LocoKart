@@ -13,7 +13,7 @@ const Help = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        const response = await axios.get('http://localhost:8081/api/settings');
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/settings`);
         if (response.data.success && response.data.data) {
           setSettings(response.data.data);
         }

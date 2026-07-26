@@ -15,7 +15,7 @@ const Login = () => {
     e.preventDefault();
     try {
       const emailLower = email.toLowerCase();
-      const response = await axios.post('http://localhost:8081/api/auth/login', { email: emailLower, password });
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/auth/login`, { email: emailLower, password });
       if (response.data.success) {
         const { token, role, fullName } = response.data.data;
         if (role === 'ADMIN') {

@@ -14,7 +14,7 @@ const ProductDetails = () => {
   useEffect(() => {
     const fetchProductDetails = async () => {
       try {
-        const response = await axios.get(`http://localhost:8081/api/products/${id}`);
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/${id}`);
         if (response.data && response.data.success) {
           setProduct(response.data.data);
         } else {
@@ -38,7 +38,7 @@ const ProductDetails = () => {
       return;
     }
     try {
-      await axios.post('http://localhost:8081/api/cart/add', { productId: product.id, quantity: 1 }, {
+      await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/cart/add`, { productId: product.id, quantity: 1 }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success("Item added to cart successfully!");

@@ -22,7 +22,7 @@ const SuperAdminLogin = () => {
 
       // 2. Fetch backend JWT using fixed SQL Super Admin credentials
       // This bridges Firebase Auth with our Spring Boot Backend seamlessly
-      const response = await axios.post('http://localhost:8081/api/auth/admin/login', { 
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/auth/admin/login`, { 
         email: 'superadmin@locokart.com', 
         password: 'admin' 
       });

@@ -26,7 +26,7 @@ const CustomerOrders = () => {
                 return;
             }
             try {
-                const response = await axios.get('http://localhost:8081/api/orders/customer', {
+                const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/orders/customer`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 if (response.data && response.data.success) {

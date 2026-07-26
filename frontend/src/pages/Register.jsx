@@ -34,8 +34,8 @@ const Register = () => {
     e.preventDefault();
     try {
       const endpoint = isVendor 
-        ? 'http://localhost:8081/api/auth/admin/register' 
-        : 'http://localhost:8081/api/auth/register';
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/auth/admin/register` 
+        : `${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/auth/register`;
 
       const submissionData = {
         ...formData,

@@ -24,7 +24,7 @@ const Navbar = () => {
     if (!token) return;
     
     try {
-      const res = await axios.get('http://localhost:8081/api/notifications', {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/notifications`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data && res.data.success) {
@@ -49,7 +49,7 @@ const Navbar = () => {
     const token = localStorage.getItem('token');
     if (token) {
       try {
-        const res = await axios.get('http://localhost:8081/api/cart', {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/cart`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (res.data && res.data.success && res.data.data) {
@@ -137,7 +137,7 @@ const Navbar = () => {
     const token = localStorage.getItem('token');
     if (token) {
         try {
-            await axios.post(`http://localhost:8081/api/notifications/${notification.id}/read`, {}, {
+            await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/notifications/${notification.id}/read`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
             });
         } catch (err) {

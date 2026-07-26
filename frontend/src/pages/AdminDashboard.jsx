@@ -60,7 +60,7 @@ const AdminDashboard = () => {
 
   const fetchBanners = async () => {
     try {
-      const response = await axios.get('http://localhost:8081/api/banners');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/banners`);
       if (response.data.success && response.data.data.length > 0) {
         setBanners(prev => prev.map(b => {
           const found = response.data.data.find(dbBanner => dbBanner.position === b.position);
@@ -77,7 +77,7 @@ const AdminDashboard = () => {
 
   const fetchSettings = async () => {
     try {
-      const response = await axios.get('http://localhost:8081/api/settings');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/settings`);
       if (response.data.success && response.data.data) {
         setPlatformSettings(response.data.data);
       }
@@ -90,7 +90,7 @@ const AdminDashboard = () => {
     e.preventDefault();
     setSavingSettings(true);
     try {
-      await axios.put('http://localhost:8081/api/admin/settings', platformSettings, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/settings`, platformSettings, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success('Platform Settings updated successfully');
@@ -106,7 +106,7 @@ const AdminDashboard = () => {
     setSavingBanners(true);
     try {
       const bannerData = banners.find(b => b.position === position);
-      await axios.put('http://localhost:8081/api/admin/banners', bannerData, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/banners`, bannerData, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success(`${position} Banner updated successfully`);
@@ -120,14 +120,14 @@ const AdminDashboard = () => {
   const fetchUsers = async (role) => {
     try {
       if (role === 'SHOPKEEPER') {
-        const response = await axios.get(`http://localhost:8081/api/admin/vendors`, {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/vendors`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (response.data.success) {
           setVendors(response.data.data.filter(v => v.email !== 'superadmin@locokart.com'));
         }
       } else {
-        const response = await axios.get(`http://localhost:8081/api/admin/users?role=${role}`, {
+        const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/users?role=${role}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         if (response.data.success) {
@@ -142,11 +142,11 @@ const AdminDashboard = () => {
   const handleToggleUserStatus = async (userId, role) => {
     try {
       if (role === 'SHOPKEEPER') {
-        await axios.put(`http://localhost:8081/api/admin/vendors/${userId}/status`, {}, {
+        await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/vendors/${userId}/status`, {}, {
           headers: { Authorization: `Bearer ${token}` }
         });
       } else {
-        await axios.put(`http://localhost:8081/api/admin/users/${userId}/status`, {}, {
+        await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/users/${userId}/status`, {}, {
           headers: { Authorization: `Bearer ${token}` }
         });
       }
@@ -161,8 +161,8 @@ const AdminDashboard = () => {
     if (!window.confirm(`Are you sure you want to permanently delete this ${role}?`)) return;
     try {
       const url = role === 'SHOPKEEPER' 
-        ? `http://localhost:8081/api/admin/vendors/${userId}`
-        : `http://localhost:8081/api/admin/users/${userId}`;
+        ? `${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/vendors/${userId}`
+        : `${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/admin/users/${userId}`;
         
       await axios.delete(url, {
         headers: { Authorization: `Bearer ${token}` }
@@ -176,7 +176,7 @@ const AdminDashboard = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await axios.get('http://localhost:8081/api/products/vendor', {
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/vendor`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (response.data.success && response.data.data.content) {
@@ -192,7 +192,7 @@ const AdminDashboard = () => {
   const fetchOrders = async () => {
     setOrdersLoading(true);
     try {
-      const response = await axios.get('http://localhost:8081/api/orders/vendor', {
+      const response = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/orders/vendor`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (response.data && response.data.success) {
@@ -207,7 +207,7 @@ const AdminDashboard = () => {
 
   const handleUpdateOrderStatus = async (orderId, newStatus, estimatedMinutes = null) => {
     try {
-      await axios.put(`http://localhost:8081/api/orders/${orderId}/status`, { 
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/orders/${orderId}/status`, { 
         status: newStatus,
         estimatedDeliveryMinutes: estimatedMinutes
       }, {
@@ -223,7 +223,7 @@ const AdminDashboard = () => {
   const handleDeleteOrder = async (orderId) => {
     if (!window.confirm("Are you sure you want to delete/remove this order?")) return;
     try {
-      await axios.delete(`http://localhost:8081/api/orders/${orderId}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/orders/${orderId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       toast.success("Order removed from dashboard.");
@@ -242,7 +242,7 @@ const AdminDashboard = () => {
 
     setUploadingImage(true);
     try {
-      const response = await axios.post('http://localhost:8081/api/products/upload-image', formData, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/upload-image`, formData, {
         headers: { 
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'multipart/form-data'
@@ -261,7 +261,7 @@ const AdminDashboard = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
     try {
-      await axios.delete(`http://localhost:8081/api/products/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/${id}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchProducts(); // Refresh list
@@ -272,7 +272,7 @@ const AdminDashboard = () => {
 
   const handleToggleStatus = async (id) => {
     try {
-      await axios.put(`http://localhost:8081/api/products/${id}/toggle-status`, {}, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/${id}/toggle-status`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchProducts(); // Refresh list
@@ -300,11 +300,11 @@ const AdminDashboard = () => {
     e.preventDefault();
     try {
       if (editingProductId) {
-        await axios.put(`http://localhost:8081/api/products/${editingProductId}`, newProduct, {
+        await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/${editingProductId}`, newProduct, {
           headers: { Authorization: `Bearer ${token}` }
         });
       } else {
-        await axios.post('http://localhost:8081/api/products', newProduct, {
+        await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products`, newProduct, {
           headers: { Authorization: `Bearer ${token}` }
         });
       }
@@ -326,7 +326,7 @@ const AdminDashboard = () => {
     formData.append('file', file);
 
     try {
-      const uploadRes = await axios.post('http://localhost:8081/api/products/upload-image', formData, {
+      const uploadRes = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/products/upload-image`, formData, {
         headers: { 
           'Content-Type': 'multipart/form-data',
           Authorization: `Bearer ${token}` 
@@ -334,7 +334,7 @@ const AdminDashboard = () => {
       });
       
       const newImageUrl = uploadRes.data.data;
-      await axios.put('http://localhost:8081/api/shops/me/image', { imageUrl: newImageUrl }, {
+      await axios.put(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/shops/me/image`, { imageUrl: newImageUrl }, {
         headers: { Authorization: `Bearer ${token}` }
       });
 

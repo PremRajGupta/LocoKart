@@ -22,7 +22,7 @@ const ForgotPassword = () => {
     setLoading(true);
     try {
       const emailLower = email.toLowerCase();
-      const response = await axios.post('http://localhost:8081/api/auth/forgot-password', { email: emailLower });
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/auth/forgot-password`, { email: emailLower });
       if (response.data.success) {
         toast.success(response.data.message);
         setStep(2);
@@ -46,7 +46,7 @@ const ForgotPassword = () => {
     setLoading(true);
     try {
       const emailLower = email.toLowerCase();
-      const response = await axios.post('http://localhost:8081/api/auth/reset-password', { 
+      const response = await axios.post(`${import.meta.env.VITE_API_URL || 'http://localhost:8081'}/api/auth/reset-password`, { 
         email: emailLower, 
         newPassword 
       });
