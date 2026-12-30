@@ -11,7 +11,18 @@ import java.math.BigDecimal;
 
 public interface ProductRepository extends JpaRepository<Product, Long> {
 
-    @Query("SELECT p FROM Product p " +
+    @Query(value = "SELECT p FROM Product p " +
+            "LEFT JOIN FETCH p.shop s " +
+            "LEFT JOIN FETCH p.category c " +
+            "WHERE p.isActive = true " +
+            "AND EXISTS (SELECT a FROM Admin a WHERE a.email = s.ownerEmail AND a.active = true) " +
+            "AND (:keyword IS NULL OR LOWER(p.name) LIKE LOWER(CONCAT('%', :keyword, '%')) " +
+            "OR LOWER(p.description) LIKE LOWER(CONCAT('%', :keyword, '%'))) " +
+            "AND (:categoryId IS NULL OR c.id = :categoryId) " +
+            "AND (:minPrice IS NULL OR p.price >= :minPrice) " +
+            "AND (:maxPrice IS NULL OR p.price <= :maxPrice) " +
+            "AND (:pincode IS NULL OR s.pincode = :pincode)",
+            countQuery = "SELECT COUNT(p) FROM Product p " +
             "LEFT JOIN p.shop s " +
             "WHERE p.isActive = true " +
             "AND EXISTS (SELECT a FROM Admin a WHERE a.email = s.ownerEmail AND a.active = true) " +
@@ -29,7 +40,12 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             @Param("pincode") String pincode,
             Pageable pageable);
 
-    @Query("SELECT p FROM Product p " +
+    @Query(value = "SELECT p FROM Product p " +
+            "LEFT JOIN FETCH p.shop s " +
+            "LEFT JOIN FETCH p.category c " +
+            "WHERE p.isActive = true " +
+            "AND EXISTS (SELECT a FROM Admin a WHERE a.email = s.ownerEmail AND a.active = true)",
+            countQuery = "SELECT COUNT(p) FROM Product p " +
             "LEFT JOIN p.shop s " +
             "WHERE p.isActive = true " +
             "AND EXISTS (SELECT a FROM Admin a WHERE a.email = s.ownerEmail AND a.active = true)")
@@ -37,7 +53,12 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     
     Page<Product> findByShopId(Long shopId, Pageable pageable);
     
-    @Query("SELECT p FROM Product p " +
+    @Query(value = "SELECT p FROM Product p " +
+            "LEFT JOIN FETCH p.shop s " +
+            "LEFT JOIN FETCH p.category c " +
+            "WHERE p.isActive = true AND s.id = :shopId " +
+            "AND EXISTS (SELECT a FROM Admin a WHERE a.email = s.ownerEmail AND a.active = true)",
+            countQuery = "SELECT COUNT(p) FROM Product p " +
             "LEFT JOIN p.shop s " +
             "WHERE p.isActive = true AND s.id = :shopId " +
             "AND EXISTS (SELECT a FROM Admin a WHERE a.email = s.ownerEmail AND a.active = true)")

@@ -101,11 +101,29 @@ const Navbar = () => {
     navigate('/login');
   };
 
+  const pincodeDebounceRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (pincodeDebounceRef.current) clearTimeout(pincodeDebounceRef.current);
+    };
+  }, []);
+
   const handlePincodeChange = (e) => {
-    setPincode(e.target.value);
-    localStorage.setItem('userPincode', e.target.value);
-    // Dispatch an event so Home.jsx can refetch products
-    window.dispatchEvent(new Event('pincodeChanged'));
+    const value = e.target.value.replace(/\D/g, '').slice(0, 6);
+    setPincode(value);
+    if (pincodeDebounceRef.current) clearTimeout(pincodeDebounceRef.current);
+
+    if (value.length === 0 || value.length === 6) {
+      pincodeDebounceRef.current = setTimeout(() => {
+        if (value) {
+          localStorage.setItem('userPincode', value);
+        } else {
+          localStorage.removeItem('userPincode');
+        }
+        window.dispatchEvent(new Event('pincodeChanged'));
+      }, 250);
+    }
   };
 
   const handleSearchSubmit = (e) => {

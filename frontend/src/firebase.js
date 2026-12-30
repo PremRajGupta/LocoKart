@@ -1,7 +1,4 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-import { getStorage } from "firebase/storage";
-import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
@@ -14,11 +11,8 @@ const firebaseConfig = {
   measurementId: "G-14SVLLF1HW"
 };
 
-// Initialize Firebase
+// Initialize Firebase (only Auth is currently used)
 const app = initializeApp(firebaseConfig);
-const analytics = typeof window !== 'undefined' ? getAnalytics(app) : null;
-export const storage = getStorage(app);
-export const db = getFirestore(app);
 export const auth = getAuth(app);
 
 export default app;
